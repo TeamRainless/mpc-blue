@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/mpc-blue-logo.png" width="460" alt="MPC Blue"></p>
+<p align="center"><img src="assets/mpc-blue-logo.jpg" width="900" alt="MPC Blue"></p>
 
 # MPC Blue
 
