@@ -1,0 +1,28 @@
+MPC Blue 1.0.4 — working release for MPC One Gen1, firmware 3.11
+
+TESTED INSTALLATION
+
+1. Plugin: copy "VST2 Plugins/MPC Blue - VST - MPC Blue" to the VST2 Plugins folder on the MPC's internal/User drive. Keep the whole plugin folder together.
+2. Launcher: copy "Launchers/Enable Bluetooth" to a Launchers folder at the ROOT OF THE SD CARD. Keep launch.sh, launcher.json, and the drivers folder together. Use the SD-card location for this release: the internal location used during testing did not appear in the Mode menu, while the identical SD-card copy did.
+3. Enable Preferences > Enhancements > Enable Enhancements, External Plugin Support, and Launchers.
+4. After the first plugin installation, save your project and restart the MPC app (or reboot) to discover it. Close and reopen MENU to refresh launcher discovery.
+
+EVERYDAY USE
+
+Keep the SD card inserted and plug in the TP-Link UB400. After each reboot, press the physical MENU button, go to the extra page after the regular mode pages, and tap Enable Bluetooth. Wait a few seconds. Load MPC Blue from External Plugins, select the saved keyboard, and press Connect. For a new keyboard, Scan and Pair, then type any displayed code on the keyboard and press Enter.
+
+No SSH or computer is needed for routine activation. The launcher is manual; it does not install an automatic startup service, restart the MPC, or change firmware. Bluetooth drivers must be loaded again after a reboot.
+
+TESTED HARDWARE AND LIMITS
+
+Confirmed on the original MPC One running firmware 3.11, kernel 6.18.65-az01-2026-11-23-rt9 (ARMv7), with the TP-Link UB400 and Logitech K850. The user confirmed the SD-card launcher appeared, enabled Bluetooth, and allowed connection and typing through MPC Blue. This is not a compatibility claim for other kernels, dongles, or MPC models.
+
+The launcher checks the kernel and driver checksums, briefly relaxes LoadPin while inserting modules, and restores enforcement afterward. Save your project before loading kernel drivers. Repeated taps skip modules already loaded. Module unloading is disabled on this firmware; reboot clears the loaded modules.
+
+TROUBLESHOOTING
+
+No tile: check that Launchers/Enable Bluetooth/launcher.json is on the SD card, with no extra enclosing folder, that Launchers is enabled, and reopen MENU. The tested internal launcher path was not discovered; the reason is not established, so this is not a claim that all internal locations are unsupported.
+
+The launcher has no popup. Read Launchers/Enable Bluetooth/enable-bluetooth.log on the SD card (fallback /tmp/mpc-blue-enable.log if the card is read-only). Other kernels are rejected without loading drivers. An interrupted operation's lock can be cleared by reboot.
+
+The plugin is a silent Bluetooth utility. It does not provide Bluetooth audio. Plugin identity and parameters 1–21 are preserved; parameter 0 is now harmless and Scan is at 22 to avoid the host's preparation nudge. Use this package's skin with this binary.
